@@ -4,11 +4,11 @@ cd "$(dirname "$0")"
 
 LEAN_BIN="${LEAN_BIN:-$(command -v lean || echo "$HOME/.elan/bin/lean")}"
 
-echo "=== 1. LEAN 4 PURE-INIT HYGIENE & COMPILATION (5 MODULES, 15 THEOREMS) ==="
+echo "=== 1. LEAN 4 PURE-INIT HYGIENE & COMPILATION (7 MODULES, 21 THEOREMS) ==="
 python3 - <<'PY'
 import pathlib, re
 files = sorted(pathlib.Path("lean").glob("*.lean"))
-assert len(files) == 5, f"Expected 5 Lean files, found {len(files)}"
+assert len(files) == 7, f"Expected 7 Lean files, found {len(files)}"
 for p in files:
     txt = p.read_text(encoding="utf-8")
     clean = re.sub(r"/-.*?-/", "", txt, flags=re.S)
@@ -31,11 +31,11 @@ for f in lean/*.lean; do
   cnt="$(echo "$out" | grep -Ec "depends on axioms:|does not depend on any axioms" || true)"
   THEOREM_COUNT=$((THEOREM_COUNT + cnt))
 done
-if [ "$THEOREM_COUNT" -ne 15 ]; then
-  echo "EXPECTED 15 AXIOM-VERIFIED THEOREMS, GOT $THEOREM_COUNT"
+if [ "$THEOREM_COUNT" -ne 21 ]; then
+  echo "EXPECTED 21 AXIOM-VERIFIED THEOREMS, GOT $THEOREM_COUNT"
   exit 1
 fi
-echo "LEAN_THEOREM_COUNT_OK ($THEOREM_COUNT/15)"
+echo "LEAN_THEOREM_COUNT_OK ($THEOREM_COUNT/21)"
 
 echo "=== 2. PYTHON AST-PURITY CHECK (FLOATS=0, TRUE_DIVS=0, RAND=0) ==="
 python3 - <<'PY'

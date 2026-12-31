@@ -1,6 +1,6 @@
 # Structural Notes & Pure-`Init` Lean 4 Proofs for Collatz Loops, Boolean Tensor Contraction, and Finite-Window Survival Bounds
 
-This self-contained repository shares a focused set of **zero-import Pure-`Init` Lean 4.29 theorems** (`5` modules, `15/15` axiom-checked theorems strictly `[propext, Quot.sound]`, zero `Mathlib` / `sorry` / `axiom` / `Classical.choice` / `native_decide`) and **zero-dependency pure-integer Python verifiers** (`FLOATS=0, TRUE_DIVS=0, RAND=0`) that directly complement recent frontier work on:
+This self-contained repository shares a focused set of **zero-import Pure-`Init` Lean 4.29 theorems** (`7` modules, `21/21` axiom-checked theorems strictly `[propext]` / `[propext, Quot.sound]`, zero `Mathlib` / `sorry` / `axiom` / `Classical.choice` / `native_decide`) and **zero-dependency pure-integer Python verifiers** (`4` scripts, `FLOATS=0, TRUE_DIVS=0, RAND=0`) that directly complement recent frontier work on:
 
 - **Weighted survival-count / halving-deficit inequalities** (`3,250` / `9,000` odd steps),
 - **Boolean tensor contraction** for peak-free loop search,
@@ -15,12 +15,13 @@ This self-contained repository shares a focused set of **zero-import Pure-`Init`
 
 | Frontier Target | Our Concrete Tool / Finding | Proof / Verification | Why It Helps |
 |---|---|---|---|
-| **Weighted survival counts (`3,250` / `9,000` odd steps)** | Minimal-counterexample **`v₂ = 2` gate** (`rearm_all_h0`) + **`later_rescue`-safe valuation deduplication** | [`ProofsDpAncestryGateAndSpacingLaw.lean`](lean/ProofsDpAncestryGateAndSpacingLaw.lean), [`verify_rearm_dp_and_closed_top_wall.py`](scripts/verify_rearm_dp_and_closed_top_wall.py) | Cuts open-ended `L = 25` DP lifts by **`−79.87%` to `−82.32%`** and `L = 10` counted words by **`−86.39%`** (`10,962 → 1,492`) with zero loss of soundness for a minimal counterexample. |
+| **Weighted survival counts (`3,250` / `9,000` odd steps) & `FirstCrossing` dedup** | Minimal-counterexample **`v₂ = 2` gate** (`rearm_all_h0`) + **1-line Max-Witness lift-dedup theorem** + exact `< 300`-state Minimal-Witness DP | [`ProofsDpAncestryGateAndSpacingLaw.lean`](lean/ProofsDpAncestryGateAndSpacingLaw.lean), [`N37Complete37Of37ClosureLaw.lean`](lean/N37Complete37Of37ClosureLaw.lean) Thm 3, [`verify_rearm_dp_and_closed_top_wall.py`](scripts/verify_rearm_dp_and_closed_top_wall.py) | Cuts open-ended `L = 25` lifts by **`−79.87%` to `−82.32%`**, certifies all `20.30B` deduplicated `L = 25, r = 25` lifts (**`−33.46%`** cap drop: `563.42B → 374.88B`), and lifts exact deduplicated `H_min / W` by **`+22.8%..+25.0%`** (`L = 11..25`). |
 | **Boolean tensor contraction loop search** | **Zero-branching odd-multiplier carry bond** + **`"00"` zero-carry firewall** + **Closed-MSB `Zone A ⟺ T_top = S_m` solid-`"1"`-wall** | [`KroneckerBlockTensorAndBhattExchangeLaw.lean`](lean/KroneckerBlockTensorAndBhattExchangeLaw.lean), [`ClosedTopZoneASpineWallShellFluxAndDFreshLaw.lean`](lean/ClosedTopZoneASpineWallShellFluxAndDFreshLaw.lean), [`Avoid111ClosedTopTensorAndN37K2Law.lean`](lean/Avoid111ClosedTopTensorAndN37K2Law.lean) | Fixed-valuation bit-slice contraction has branching factor `1` (discovers `3x−1` `n=5, 17` and `5x+1` `n=13, 17` with zero start enumeration); the closed-MSB `Zone A` wall prunes open-top `2`-adic ghost states (`0%` violations on closed-top `3x+1` vs `32.1%` on open-top `2`-adic escapers and `89.7%–100%` on `3x−1`). |
 | **`111`-free (`7 mod 8`-avoiding) loops (`> 10⁴¹`)** | Exact **`mod 64` `-5` funnel** + `min(S/k) = 3/2` automaton lock | [`Avoid111ClosedTopTensorAndN37K2Law.lean`](lean/Avoid111ClosedTopTensorAndN37K2Law.lean) Thm 1, [`verify_avoid111_tensor_36x4_and_backward.py`](scripts/verify_avoid111_tensor_36x4_and_backward.py) | Proves avoiding `7 mod 8` eliminates consecutive `v₂ = 1` steps and funnels `11 mod 16` into `4` exact `mod 64` classes (only `59 ≡ −5 mod 64` climbs, trapping orbits on the `-5 ↔ -7` shadow), crushing `L = 48` surviving parity words by **`601,605,669×`** (`995.66B → 1,655`). |
 | **`36 × 4` left-aligned fingerprint on `337Q` (`q₃₃`)** | **Diagonal `2`-bit Single Rung trit decoder** + exact `3³⁵ < q₃₃ < 3³⁶`, `2⁵⁷ < 3³⁶ < 2⁵⁸` scale | [`DoubleHelixRungDiagonalAndZipperLaw.lean`](lean/DoubleHelixRungDiagonalAndZipperLaw.lean), [`Avoid111ClosedTopTensorAndN37K2Law.lean`](lean/Avoid111ClosedTopTensorAndN37K2Law.lean) Thm 2 | Explains *why* `36 = ⌈log₃(q₃₃)⌉` and columns `57–59` (`36·log₂ 3 = 57.06`): `2` top bits per step decode exact base-`3` trits (`⌊4x_i/2^S⌋ = ⌊4X/3^r⌋`). On a live `72`-bit orbit, col `2` alone collides (`37/44`), while adding cols `57–59` resolves `44/44` (`100%`). |
 | **Backward `in_deg ≤ 1` reduction** | Exact spine-core **`v₂ ∈ {1, 2}` uniqueness** vs **`v₂ ≥ 3` loop-edge witnesses** | [`Avoid111ClosedTopTensorAndN37K2Law.lean`](lean/Avoid111ClosedTopTensorAndN37K2Law.lean) Thm 3, [`verify_avoid111_tensor_36x4_and_backward.py`](scripts/verify_avoid111_tensor_36x4_and_backward.py) | Quotienting `T(4x + 1) = T(x)` gives exact `in_deg ≤ 1`, but `3x−1` (`91 → 17, v₂ = 3`) and `5x+1` (`83 → 13, v₂ = 5`) prove naive `v₂ ∈ {1, 2}` pruning breaks `v₂ ≥ 3` cycle edges — pinning down the exact constraint any loop-preserving `in_deg ≤ 1` map must overcome. |
-| **"Grand unification" against runaways** | **Closed-top shell flux `F_r = 0`** (`T_shell`) + **`3`-adic stabilizer `c^(3)_k = n₀`** | [`ClosedTopZoneASpineWallShellFluxAndDFreshLaw.lean`](lean/ClosedTopZoneASpineWallShellFluxAndDFreshLaw.lean) Thms 2–3 + open `Prop` targets | Explains why finite-horizon density / halving-deficit bounds push finite records (`2⁷¹ → 2⁷⁶ → 2⁴⁶²`) yet cannot kill runaways (`2`-adic escapers of dim `H₂(log₃ 2) ≈ 0.95` match every local halving frequency), and isolates the exact closed-top `F_r = 0` mechanism that collapses them. |
+| **"Grand unification" against runaways & Tri-Completion context** | **Closed-top shell flux `F_r = 0`** (`T_shell`) + **Two-Sided Parent Container `3^k/2^{e+1} < O₁ < 3^k/2^e`** + **`3`-adic octave flip & `M1`/`P1`/`R3` polarity rails** | [`ClosedTopZoneASpineWallShellFluxAndDFreshLaw.lean`](lean/ClosedTopZoneASpineWallShellFluxAndDFreshLaw.lean), [`TriCompletionContainerAndPolarityRailLaw.lean`](lean/TriCompletionContainerAndPolarityRailLaw.lean), [`verify_thousand_bit_polarity_rails_and_horizon.py`](scripts/verify_thousand_bit_polarity_rails_and_horizon.py) | Explains why finite-horizon density bounds cannot kill runaways (`F_r = 0` is required), proves exact `64×–160×` `mod 9` / `10×` `v₃` parent memory inside `O₁` alongside exact CRT `2`-adic decoupling (`ρ₁ = 1.000 ± 0.003` across every stratum on `24.02M` survivors), and compresses `92.4%` of generic `1,000`-bit steps via `M1`/`P1`/`R3` rails. |
+| **Exact `36`/`926`/`61` loop lattice & `N = 37, 38` complete closure** | Unimodular `(V₃₁, V₃₂)` harmonic-mean lattice reconstruction + **Two-Chart `N = 37 (37/37)` & `N = 38 (38/38)` closure** | [`N37Complete37Of37ClosureLaw.lean`](lean/N37Complete37Of37ClosureLaw.lean), [`verify_external_36_candidates_and_n38_bounds.py`](scripts/verify_external_36_candidates_and_n38_bounds.py) | Reproduces exact counts (`36` under `200Q`, `926` under `1000Q` at `M_eff ≈ 2^{104.8}`; `0`/`61` at `15.58×` GPU gain `2^{108.9}`; `23/36` primitive) and verifies complete `N = 37` and `N = 38` Two-Chart burst-count partitions. |
 
 ---
 
@@ -109,7 +110,25 @@ To unify loops and runaways, an inequality must explicitly inject **closed-top f
 
 ---
 
-## 5. Verify Everything Locally (`< 10s`)
+## 5. New Additions (Dec 31 Update): Max-Witness Theorem, Tri-Completion Container & Polarity Rails, `36`/`926`/`61` Lattice, and `N = 37–38` Complete Closure
+
+1. **1-Line Max-Witness Lift-Deduplication Theorem ([`N37Complete37Of37ClosureLaw.lean`](lean/N37Complete37Of37ClosureLaw.lean), Thm 3):**
+   - For open-ended deficit windows (`d < r`), `f = max F_ok(vs)` holds **if and only if** `f = L` or `(f < L ∧ h^{(f)}_{order[f]} = 0 ∧ d_f = r − 1)`.
+   - Evaluating lifts `[x, 2^{b_{f_hi}[L] + 1})` at `f_hi` only is **100% set-equal** to the union across all `f = 0..L` with zero duplicate valuation words — enabling exhaustive verification of all **`20,298,683,190`** deduplicated lifts of `L = 25, r = 25` (`D₂₅ = 388`, slashing the certified non-dipping cap **`−33.46%`** from `563.42B` to **`374.88B`**).
+   - Also notes an honest scope boundary for unconstrained bulk random walks (`k = 3,250` and `9,000` odd steps): `rearm_all_h0` gives a **`1.55×`** (`+0.63`-bit) boundary prefactor on unconstrained walks, while its **`14×`** power lives in bounded-deficit / repeated-`h = 0`-return regimes.
+
+2. **Two-Sided Parent Container, `3`-Adic Octave Flip & Polarity-Dual Macro-Rails ([`TriCompletionContainerAndPolarityRailLaw.lean`](lean/TriCompletionContainerAndPolarityRailLaw.lean) + [`verify_thousand_bit_polarity_rails_and_horizon.py`](scripts/verify_thousand_bit_polarity_rails_and_horizon.py)):**
+   - **Thm 1 (`two_sided_parent_container_law`):** Every closed-top Shell-1 survivor `O₁` from `2^{b-1} ≤ O₀ < 2^b` satisfies **`3^k < 2^{e+1} O₁ < 2 · 3^k`** (`3^k / 2^{e+1} < O₁ < 3^k / 2^e`), forcing overshoot `e` to be a deterministic function of `(k, O₁)`.
+   - **Thm 2 (`three_adic_octave_flip_and_mod9_pf_exclusion_law`):** `O₁ % 3 = 2^v % 3` flips `1 ↔ 2` on every dyadic octave `e mod 2` (`74.08% ↔ 24.34%` empirically across `24.02M` exhaustive `b = 30` survivors, matching combinatorial renewal to `0.003pp`), while `(2^v O₁) % 9 ≠ 1` (`k ≥ 2`) drives a **`64×–160×`** rotating `mod 9` Perron-Frobenius distortion (`e mod 6`) and a **`10×`** `v₃(O₁ + 1) ≥ 3` lock (`22.61%` vs `2.36%`). Yet by CRT (`gcd(2, 3) = 1`), `2`-adic Shell-2 survival remains **`ρ₁ = 1.000 ± 0.003`** across every unflattened stratum (`O₁ mod 16`, `odd(carry16)`, `u`-octiles, surplus `Δk`, thin tail `Δk ≥ 3 & u ≥ 7/8`, `Zone A/B/C`, `v₃ ≥ 3`, interior `"00"`, and cumulative `O₀` survival `ρ_orig = 1.0000`).
+   - **Thm 3 (`polarity_dual_triple_triple_macro_rails_law`):** Closed-form macro-jump laws for all three `2`-adic fixed-point rails — `M1` (`-1`, `"1"^m`), `P1` (`+1`, `"0"^{2m}`), and `R3` (`1/5`, `"0011"` via **`5(3x + 1) = 3(5x − 1) + 8`**) — executing **`92.4%`** of generic `1,000`-bit odd steps (`2.105×` step compression; up to `332×–1,000×` on structured rails) while verifying `x_t mod 16 = (3^{t mod 4} q_t + X_t) mod 16` (`100%`) and the `16/16`-bin `X_t` modular one-time-pad horizon.
+
+3. **Exact `36`/`926`/`61` Unimodular Loop Lattice & Complete `N = 37`, `N = 38` Two-Chart Closure ([`verify_external_36_candidates_and_n38_bounds.py`](scripts/verify_external_36_candidates_and_n38_bounds.py)):**
+   - Inside the unimodular `(V₃₁, V₃₂)` lattice (`det = +1`, `L₃₁ + L₃₂ = 30,982,028,063,327,634 = 87,149 × 355,504,839,929`), exact harmonic-mean ranking `M_max = ⌊q / (3 ln 2 · (p − q log₂ 3))⌋` reproduces **`36`** candidates under `200Q` (`23/36` primitive, `c ∈ {1..6}, d ∈ {1..11}`) and **`926`** under `1,000Q` at `M_eff ≈ 2^{104.8}`, dropping to **`0`** under `200Q` and **`61`** under `1,000Q` at **`15.58×`** higher `M_eff ≈ 2^{108.9}`.
+   - Exact Two-Chart burst-count arithmetic (Lean #45 Thms 1–2 + exhaustive 4-burst and 5-burst congruence verifiers) seals **`N = 37` (`37/37`)** and **`N = 38` (`38/38`)** under the standard `W < 72.06B` / `m < 20B` baseline.
+
+---
+
+## 6. Verify Everything Locally (`< 15s`)
 
 Requires only `lean` (tested on Lean `4.29`, zero `Mathlib` / `lake` downloads needed) and `python3` (stdlib only):
 
@@ -119,10 +138,10 @@ chmod +x verify.sh
 ```
 
 `verify.sh` checks:
-1. Lean hygiene across all `5` files (`0` `import`, `Mathlib`, `Std`, `sorry`, `axiom`, `native_decide`, `Classical.choice`).
-2. `lean -DwarningAsError=true` compilation and exact axiom audit (`15/15` theorems strictly `[propext, Quot.sound]`).
-3. Python AST purity (`FLOATS=0, TRUE_DIVS=0, RAND=0`).
-4. `2×` deterministic SHA-256 replay of both Python scripts with `TOTAL_VIOLATIONS=0`.
+1. Lean hygiene across all `7` files (`0` `import`, `Mathlib`, `Std`, `sorry`, `axiom`, `native_decide`, `Classical.choice`).
+2. `lean -DwarningAsError=true` compilation and exact axiom audit (`21/21` theorems strictly `[propext]` / `[propext, Quot.sound]`).
+3. Python AST purity across all `4` scripts (`FLOATS=0, TRUE_DIVS=0, RAND=0`).
+4. `2×` deterministic SHA-256 replay of all `4` Python scripts with `TOTAL_VIOLATIONS=0`.
 
 ---
 
